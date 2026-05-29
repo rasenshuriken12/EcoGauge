@@ -1,0 +1,350 @@
+<maven-project-configuration>
+  <resource-processing>
+    <maven-module name="ecogauge">
+      <MavenModuleResourceConfiguration>
+        <id>
+          <MavenIdBean>
+            <groupId>com.rupam.ecogauge</groupId>
+            <artifactId>ecogauge</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+          </MavenIdBean>
+        </id>
+        <parentId>
+          <MavenIdBean>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-parent</artifactId>
+            <version>3.2.5</version>
+          </MavenIdBean>
+        </parentId>
+        <directory>/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE</directory>
+        <manifest>TWFuaWZlc3QtVmVyc2lvbjogMS4wDQpDcmVhdGVkLUJ5OiBJbnRlbGxpSiBJREVBDQpCdWlsdC1CeTogZGV2aXByYXNhZC1zaGV0dHkNCkJ1aWxkLUpkazogSmF2YSAyMS4wLjgNCkltcGxlbWVudGF0aW9uLVRpdGxlOiBFY29HYXVnZQ0KSW1wbGVtZW50YXRpb24tVmVyc2lvbjogMC4wLjEtU05BUFNIT1QNCkltcGxlbWVudGF0aW9uLVZlbmRvci1JZDogY29tLnJ1cGFtLmVjb2dhdWdlDQpNYWluLUNsYXNzOiAke3N0YXJ0LWNsYXNzfQ0KDQo=</manifest>
+        <classpath>spring-boot-starter-web-3.2.5.jar spring-boot-starter-3.2.5.jar spring-boot-3.2.5.jar spring-boot-autoconfigure-3.2.5.jar spring-boot-starter-logging-3.2.5.jar logback-classic-1.4.14.jar logback-core-1.4.14.jar log4j-to-slf4j-2.21.1.jar log4j-api-2.21.1.jar jul-to-slf4j-2.0.13.jar jakarta.annotation-api-2.1.1.jar snakeyaml-2.2.jar spring-boot-starter-json-3.2.5.jar jackson-databind-2.15.4.jar jackson-annotations-2.15.4.jar jackson-core-2.15.4.jar jackson-datatype-jdk8-2.15.4.jar jackson-datatype-jsr310-2.15.4.jar jackson-module-parameter-names-2.15.4.jar spring-boot-starter-tomcat-3.2.5.jar tomcat-embed-core-10.1.20.jar tomcat-embed-el-10.1.20.jar tomcat-embed-websocket-10.1.20.jar spring-web-6.1.6.jar spring-beans-6.1.6.jar micrometer-observation-1.12.5.jar micrometer-commons-1.12.5.jar spring-webmvc-6.1.6.jar spring-context-6.1.6.jar spring-expression-6.1.6.jar h2-2.2.224.jar lombok-1.18.32.jar spring-boot-starter-data-jpa-3.2.5.jar spring-boot-starter-aop-3.2.5.jar aspectjweaver-1.9.22.jar spring-boot-starter-jdbc-3.2.5.jar HikariCP-5.0.1.jar spring-jdbc-6.1.6.jar hibernate-core-6.4.4.Final.jar jakarta.persistence-api-3.1.0.jar jakarta.transaction-api-2.0.1.jar jboss-logging-3.5.3.Final.jar hibernate-commons-annotations-6.0.6.Final.jar jandex-3.1.2.jar classmate-1.6.0.jar byte-buddy-1.14.13.jar jaxb-runtime-4.0.5.jar jaxb-core-4.0.5.jar angus-activation-2.0.2.jar txw2-4.0.5.jar istack-commons-runtime-4.1.2.jar jakarta.inject-api-2.0.1.jar antlr4-runtime-4.13.0.jar spring-data-jpa-3.2.5.jar spring-data-commons-3.2.5.jar spring-orm-6.1.6.jar spring-tx-6.1.6.jar slf4j-api-2.0.13.jar spring-aspects-6.1.6.jar spring-boot-starter-security-3.2.5.jar spring-aop-6.1.6.jar spring-security-config-6.2.4.jar spring-security-web-6.2.4.jar spring-boot-starter-oauth2-client-3.2.5.jar spring-security-core-6.2.4.jar spring-security-crypto-6.2.4.jar spring-security-oauth2-client-6.2.4.jar spring-security-oauth2-core-6.2.4.jar oauth2-oidc-sdk-9.43.3.jar jcip-annotations-1.0-1.jar content-type-2.2.jar lang-tag-1.7.jar spring-security-oauth2-jose-6.2.4.jar nimbus-jose-jwt-9.24.4.jar jakarta.xml.bind-api-4.0.2.jar jakarta.activation-api-2.1.3.jar json-smart-2.5.1.jar accessors-smart-2.5.1.jar asm-9.6.jar spring-core-6.1.6.jar spring-jcl-6.1.6.jar jakarta.servlet-api-6.0.0.jar</classpath>
+        <delimiters-pattern>\Q@\E(.+?)\Q@\E</delimiters-pattern>
+        <model-map>
+          <entry key="artifactId" value="ecogauge" />
+          <entry key="build" value="Build {BuildBase {PluginConfiguration {PluginContainer {}}}}" />
+          <entry key="build.directory" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/target" />
+          <entry key="build.finalName" value="ecogauge-0.0.1-SNAPSHOT" />
+          <entry key="build.location" value="60 : 12, com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="build.location.columnNumber" value="12" />
+          <entry key="build.location.lineNumber" value="60" />
+          <entry key="build.location.source" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="build.location.source.location" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="build.location.source.modelId" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT" />
+          <entry key="build.outputDirectory" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/target/classes" />
+          <entry key="build.plugin.maven-ear-plugin.skinnyWars" value="false" />
+          <entry key="build.pluginManagement" value="PluginContainer {}" />
+          <entry key="build.scriptSourceDirectory" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/src/main/scripts" />
+          <entry key="build.sourceDirectory" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/src/main/java" />
+          <entry key="build.testOutputDirectory" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/target/test-classes" />
+          <entry key="build.testSourceDirectory" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/src/test/java" />
+          <entry key="description" value="EcoGauge Project" />
+          <entry key="groupId" value="com.rupam.ecogauge" />
+          <entry key="location" value="2 : 110, com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="location.columnNumber" value="110" />
+          <entry key="location.lineNumber" value="2" />
+          <entry key="location.source" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="location.source.location" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="location.source.modelId" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT" />
+          <entry key="modelVersion" value="4.0.0" />
+          <entry key="name" value="EcoGauge" />
+          <entry key="packaging" value="jar" />
+          <entry key="parent" value="org.springframework.boot:spring-boot-starter-parent:pom:3.2.5" />
+          <entry key="parent.artifactId" value="spring-boot-starter-parent" />
+          <entry key="parent.artifactIdLocation" value="6 : 21, com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.artifactIdLocation.columnNumber" value="21" />
+          <entry key="parent.artifactIdLocation.lineNumber" value="6" />
+          <entry key="parent.artifactIdLocation.source" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.artifactIdLocation.source.location" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.artifactIdLocation.source.modelId" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT" />
+          <entry key="parent.groupId" value="org.springframework.boot" />
+          <entry key="parent.groupIdLocation" value="5 : 18, com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.groupIdLocation.columnNumber" value="18" />
+          <entry key="parent.groupIdLocation.lineNumber" value="5" />
+          <entry key="parent.groupIdLocation.source" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.groupIdLocation.source.location" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.groupIdLocation.source.modelId" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT" />
+          <entry key="parent.location" value="4 : 13, com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.location.columnNumber" value="13" />
+          <entry key="parent.location.lineNumber" value="4" />
+          <entry key="parent.location.source" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.location.source.location" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.location.source.modelId" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT" />
+          <entry key="parent.relativePath" value="" />
+          <entry key="parent.relativePathLocation" value="7 : 49, com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.relativePathLocation.columnNumber" value="49" />
+          <entry key="parent.relativePathLocation.lineNumber" value="7" />
+          <entry key="parent.relativePathLocation.source" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.relativePathLocation.source.location" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.relativePathLocation.source.modelId" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT" />
+          <entry key="parent.version" value="3.2.5" />
+          <entry key="parent.versionLocation" value="7 : 18, com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.versionLocation.columnNumber" value="18" />
+          <entry key="parent.versionLocation.lineNumber" value="7" />
+          <entry key="parent.versionLocation.source" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.versionLocation.source.location" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="parent.versionLocation.source.modelId" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT" />
+          <entry key="pomFile" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="propertiesLocation" value="14 : 17, com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="propertiesLocation.columnNumber" value="17" />
+          <entry key="propertiesLocation.lineNumber" value="14" />
+          <entry key="propertiesLocation.source" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT /home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="propertiesLocation.source.location" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/pom.xml" />
+          <entry key="propertiesLocation.source.modelId" value="com.rupam.ecogauge:ecogauge:0.0.1-SNAPSHOT" />
+          <entry key="reporting.outputDirectory" value="/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/target/site" />
+          <entry key="reporting.outputDirectoryLocation" value="93 : 22, org.apache.maven:maven-model-builder:3.9.9:super-pom jar:file:/snap/intellij-idea-ultimate/682/plugins/maven/lib/maven3/lib/maven-model-builder-3.9.9.jar!/org/apache/maven/model/pom-4.0.0.xml" />
+          <entry key="reporting.outputDirectoryLocation.columnNumber" value="22" />
+          <entry key="reporting.outputDirectoryLocation.lineNumber" value="93" />
+          <entry key="reporting.outputDirectoryLocation.source" value="org.apache.maven:maven-model-builder:3.9.9:super-pom jar:file:/snap/intellij-idea-ultimate/682/plugins/maven/lib/maven3/lib/maven-model-builder-3.9.9.jar!/org/apache/maven/model/pom-4.0.0.xml" />
+          <entry key="reporting.outputDirectoryLocation.source.location" value="jar:file:/snap/intellij-idea-ultimate/682/plugins/maven/lib/maven3/lib/maven-model-builder-3.9.9.jar!/org/apache/maven/model/pom-4.0.0.xml" />
+          <entry key="reporting.outputDirectoryLocation.source.modelId" value="org.apache.maven:maven-model-builder:3.9.9:super-pom" />
+          <entry key="scm" value="Scm {connection=null}" />
+          <entry key="scm.tag" value="HEAD" />
+          <entry key="scm.url" value="https://github.com/spring-projects/spring-boot/ecogauge" />
+          <entry key="scm.urlLocation" value="36 : 10, org.springframework.boot:spring-boot-starter-parent:3.2.5 /home/deviprasad-shetty/.m2/repository/org/springframework/boot/spring-boot-starter-parent/3.2.5/spring-boot-starter-parent-3.2.5.pom" />
+          <entry key="scm.urlLocation.columnNumber" value="10" />
+          <entry key="scm.urlLocation.lineNumber" value="36" />
+          <entry key="scm.urlLocation.source" value="org.springframework.boot:spring-boot-starter-parent:3.2.5 /home/deviprasad-shetty/.m2/repository/org/springframework/boot/spring-boot-starter-parent/3.2.5/spring-boot-starter-parent-3.2.5.pom" />
+          <entry key="scm.urlLocation.source.location" value="/home/deviprasad-shetty/.m2/repository/org/springframework/boot/spring-boot-starter-parent/3.2.5/spring-boot-starter-parent-3.2.5.pom" />
+          <entry key="scm.urlLocation.source.modelId" value="org.springframework.boot:spring-boot-starter-parent:3.2.5" />
+          <entry key="url" value="https://spring.io/projects/spring-boot/ecogauge" />
+          <entry key="version" value="0.0.1-SNAPSHOT" />
+        </model-map>
+        <properties>
+          <entry key="activemq.version" value="5.18.4" />
+          <entry key="angus-mail.version" value="2.0.3" />
+          <entry key="artemis.version" value="2.31.2" />
+          <entry key="aspectj.version" value="1.9.22" />
+          <entry key="assertj.version" value="3.24.2" />
+          <entry key="awaitility.version" value="4.2.1" />
+          <entry key="brave.version" value="5.16.0" />
+          <entry key="build-helper-maven-plugin.version" value="3.4.0" />
+          <entry key="byte-buddy.version" value="1.14.13" />
+          <entry key="cache2k.version" value="2.6.1.Final" />
+          <entry key="caffeine.version" value="3.1.8" />
+          <entry key="cassandra-driver.version" value="4.17.0" />
+          <entry key="classmate.version" value="1.6.0" />
+          <entry key="commons-codec.version" value="1.16.1" />
+          <entry key="commons-dbcp2.version" value="2.10.0" />
+          <entry key="commons-lang3.version" value="3.13.0" />
+          <entry key="commons-pool.version" value="1.6" />
+          <entry key="commons-pool2.version" value="2.12.0" />
+          <entry key="couchbase-client.version" value="3.4.11" />
+          <entry key="crac.version" value="1.4.0" />
+          <entry key="db2-jdbc.version" value="11.5.9.0" />
+          <entry key="dependency-management-plugin.version" value="1.1.4" />
+          <entry key="derby.version" value="10.16.1.1" />
+          <entry key="dropwizard-metrics.version" value="4.2.25" />
+          <entry key="ehcache3.version" value="3.10.8" />
+          <entry key="elasticsearch-client.version" value="8.10.4" />
+          <entry key="flyway.version" value="9.22.3" />
+          <entry key="freemarker.version" value="2.3.32" />
+          <entry key="git-commit-id-maven-plugin.version" value="6.0.0" />
+          <entry key="glassfish-jaxb.version" value="4.0.5" />
+          <entry key="glassfish-jstl.version" value="3.0.1" />
+          <entry key="graphql-java.version" value="21.4" />
+          <entry key="groovy.version" value="4.0.21" />
+          <entry key="gson.version" value="2.10.1" />
+          <entry key="h2.version" value="2.2.224" />
+          <entry key="hamcrest.version" value="2.2" />
+          <entry key="hazelcast.version" value="5.3.7" />
+          <entry key="hibernate-validator.version" value="8.0.1.Final" />
+          <entry key="hibernate.version" value="6.4.4.Final" />
+          <entry key="hikaricp.version" value="5.0.1" />
+          <entry key="hsqldb.version" value="2.7.2" />
+          <entry key="htmlunit.version" value="2.70.0" />
+          <entry key="httpasyncclient.version" value="4.1.5" />
+          <entry key="httpclient5.version" value="5.2.3" />
+          <entry key="httpcore.version" value="4.4.16" />
+          <entry key="httpcore5.version" value="5.2.4" />
+          <entry key="infinispan.version" value="14.0.27.Final" />
+          <entry key="influxdb-java.version" value="2.23" />
+          <entry key="jackson-bom.version" value="2.15.4" />
+          <entry key="jakarta-activation.version" value="2.1.3" />
+          <entry key="jakarta-annotation.version" value="2.1.1" />
+          <entry key="jakarta-jms.version" value="3.1.0" />
+          <entry key="jakarta-json-bind.version" value="3.0.1" />
+          <entry key="jakarta-json.version" value="2.1.3" />
+          <entry key="jakarta-mail.version" value="2.1.3" />
+          <entry key="jakarta-management.version" value="1.1.4" />
+          <entry key="jakarta-persistence.version" value="3.1.0" />
+          <entry key="jakarta-servlet-jsp-jstl.version" value="3.0.0" />
+          <entry key="jakarta-servlet.version" value="6.0.0" />
+          <entry key="jakarta-transaction.version" value="2.0.1" />
+          <entry key="jakarta-validation.version" value="3.0.2" />
+          <entry key="jakarta-websocket.version" value="2.1.1" />
+          <entry key="jakarta-ws-rs.version" value="3.1.0" />
+          <entry key="jakarta-xml-bind.version" value="4.0.2" />
+          <entry key="jakarta-xml-soap.version" value="3.0.1" />
+          <entry key="jakarta-xml-ws.version" value="4.0.1" />
+          <entry key="janino.version" value="3.1.12" />
+          <entry key="java.home" value="/usr/lib/jvm/java-1.21.0-openjdk-amd64" />
+          <entry key="java.version" value="Java 21.0.8" />
+          <entry key="javax-cache.version" value="1.1.1" />
+          <entry key="javax-money.version" value="1.1" />
+          <entry key="jaxen.version" value="2.0.0" />
+          <entry key="jaybird.version" value="5.0.4.java11" />
+          <entry key="jboss-logging.version" value="3.5.3.Final" />
+          <entry key="jdom2.version" value="2.0.6.1" />
+          <entry key="jedis.version" value="5.0.2" />
+          <entry key="jersey.version" value="3.1.6" />
+          <entry key="jetty-reactive-httpclient.version" value="4.0.3" />
+          <entry key="jetty.version" value="12.0.8" />
+          <entry key="jmustache.version" value="1.15" />
+          <entry key="jooq.version" value="3.18.14" />
+          <entry key="json-path.version" value="2.9.0" />
+          <entry key="json-smart.version" value="2.5.1" />
+          <entry key="jsonassert.version" value="1.5.1" />
+          <entry key="jtds.version" value="1.3.1" />
+          <entry key="junit-jupiter.version" value="5.10.2" />
+          <entry key="junit.version" value="4.13.2" />
+          <entry key="kafka.version" value="3.6.2" />
+          <entry key="kotlin-coroutines.version" value="1.7.3" />
+          <entry key="kotlin-serialization.version" value="1.6.3" />
+          <entry key="kotlin.version" value="1.9.23" />
+          <entry key="lettuce.version" value="6.3.2.RELEASE" />
+          <entry key="liquibase.version" value="4.24.0" />
+          <entry key="log4j2.version" value="2.21.1" />
+          <entry key="logback.version" value="1.4.14" />
+          <entry key="lombok.version" value="1.18.32" />
+          <entry key="mariadb.version" value="3.3.3" />
+          <entry key="maven-antrun-plugin.version" value="3.1.0" />
+          <entry key="maven-assembly-plugin.version" value="3.6.0" />
+          <entry key="maven-clean-plugin.version" value="3.3.2" />
+          <entry key="maven-compiler-plugin.version" value="3.11.0" />
+          <entry key="maven-dependency-plugin.version" value="3.6.1" />
+          <entry key="maven-deploy-plugin.version" value="3.1.1" />
+          <entry key="maven-enforcer-plugin.version" value="3.4.1" />
+          <entry key="maven-failsafe-plugin.version" value="3.1.2" />
+          <entry key="maven-help-plugin.version" value="3.4.0" />
+          <entry key="maven-install-plugin.version" value="3.1.1" />
+          <entry key="maven-invoker-plugin.version" value="3.6.1" />
+          <entry key="maven-jar-plugin.version" value="3.3.0" />
+          <entry key="maven-javadoc-plugin.version" value="3.6.3" />
+          <entry key="maven-resources-plugin.version" value="3.3.1" />
+          <entry key="maven-shade-plugin.version" value="3.5.2" />
+          <entry key="maven-source-plugin.version" value="3.3.1" />
+          <entry key="maven-surefire-plugin.version" value="3.1.2" />
+          <entry key="maven-war-plugin.version" value="3.4.0" />
+          <entry key="maven.compiler.release" value="17" />
+          <entry key="micrometer-tracing.version" value="1.2.5" />
+          <entry key="micrometer.version" value="1.12.5" />
+          <entry key="mockito.version" value="5.7.0" />
+          <entry key="mongodb.version" value="4.11.2" />
+          <entry key="mssql-jdbc.version" value="12.4.2.jre11" />
+          <entry key="mysql.version" value="8.3.0" />
+          <entry key="native-build-tools-plugin.version" value="0.9.28" />
+          <entry key="nekohtml.version" value="1.9.22" />
+          <entry key="neo4j-java-driver.version" value="5.19.0" />
+          <entry key="netty.version" value="4.1.109.Final" />
+          <entry key="okhttp.version" value="4.12.0" />
+          <entry key="opentelemetry.version" value="1.31.0" />
+          <entry key="oracle-database.version" value="21.9.0.0" />
+          <entry key="oracle-r2dbc.version" value="1.1.1" />
+          <entry key="pooled-jms.version" value="3.1.5" />
+          <entry key="postgresql.version" value="42.6.2" />
+          <entry key="project.build.sourceEncoding" value="UTF-8" />
+          <entry key="project.reporting.outputEncoding" value="UTF-8" />
+          <entry key="prometheus-client.version" value="0.16.0" />
+          <entry key="pulsar-reactive.version" value="0.5.4" />
+          <entry key="pulsar.version" value="3.1.3" />
+          <entry key="quartz.version" value="2.3.2" />
+          <entry key="querydsl.version" value="5.0.0" />
+          <entry key="r2dbc-h2.version" value="1.0.0.RELEASE" />
+          <entry key="r2dbc-mariadb.version" value="1.1.4" />
+          <entry key="r2dbc-mssql.version" value="1.0.2.RELEASE" />
+          <entry key="r2dbc-mysql.version" value="1.0.6" />
+          <entry key="r2dbc-pool.version" value="1.0.1.RELEASE" />
+          <entry key="r2dbc-postgresql.version" value="1.0.5.RELEASE" />
+          <entry key="r2dbc-proxy.version" value="1.1.4.RELEASE" />
+          <entry key="r2dbc-spi.version" value="1.0.0.RELEASE" />
+          <entry key="rabbit-amqp-client.version" value="5.19.0" />
+          <entry key="rabbit-stream-client.version" value="0.14.0" />
+          <entry key="reactive-streams.version" value="1.0.4" />
+          <entry key="reactor-bom.version" value="2023.0.5" />
+          <entry key="resource.delimiter" value="@" />
+          <entry key="rest-assured.version" value="5.3.2" />
+          <entry key="rsocket.version" value="1.1.3" />
+          <entry key="rxjava3.version" value="3.1.8" />
+          <entry key="saaj-impl.version" value="3.0.3" />
+          <entry key="selenium-htmlunit.version" value="4.13.0" />
+          <entry key="selenium.version" value="4.14.1" />
+          <entry key="sendgrid.version" value="4.9.3" />
+          <entry key="settings.localRepository" value="/home/deviprasad-shetty/.m2/repository" />
+          <entry key="slf4j.version" value="2.0.13" />
+          <entry key="snakeyaml.version" value="2.2" />
+          <entry key="spring-amqp.version" value="3.1.4" />
+          <entry key="spring-authorization-server.version" value="1.2.4" />
+          <entry key="spring-batch.version" value="5.1.1" />
+          <entry key="spring-data-bom.version" value="2023.1.5" />
+          <entry key="spring-framework.version" value="6.1.6" />
+          <entry key="spring-graphql.version" value="1.2.6" />
+          <entry key="spring-hateoas.version" value="2.2.2" />
+          <entry key="spring-integration.version" value="6.2.4" />
+          <entry key="spring-kafka.version" value="3.1.4" />
+          <entry key="spring-ldap.version" value="3.2.3" />
+          <entry key="spring-pulsar.version" value="1.0.5" />
+          <entry key="spring-restdocs.version" value="3.0.1" />
+          <entry key="spring-retry.version" value="2.0.5" />
+          <entry key="spring-security.version" value="6.2.4" />
+          <entry key="spring-session.version" value="3.2.2" />
+          <entry key="spring-ws.version" value="4.0.10" />
+          <entry key="sqlite-jdbc.version" value="3.43.2.0" />
+          <entry key="testcontainers.version" value="1.19.7" />
+          <entry key="thymeleaf-extras-data-attribute.version" value="2.0.1" />
+          <entry key="thymeleaf-extras-springsecurity.version" value="3.1.2.RELEASE" />
+          <entry key="thymeleaf-layout-dialect.version" value="3.3.0" />
+          <entry key="thymeleaf.version" value="3.1.2.RELEASE" />
+          <entry key="tomcat.version" value="10.1.20" />
+          <entry key="unboundid-ldapsdk.version" value="6.0.11" />
+          <entry key="undertow.version" value="2.3.12.Final" />
+          <entry key="versions-maven-plugin.version" value="2.16.2" />
+          <entry key="webjars-locator-core.version" value="0.55" />
+          <entry key="wsdl4j.version" value="1.6.3" />
+          <entry key="xml-maven-plugin.version" value="1.1.0" />
+          <entry key="xmlunit2.version" value="2.9.1" />
+          <entry key="yasson.version" value="3.0.3" />
+        </properties>
+        <filtering-excluded-extensions />
+        <option name="escapeString" />
+        <option name="escapeWindowsPaths" value="true" />
+        <option name="overwrite" value="false" />
+        <option name="outputDirectory" />
+        <option name="testOutputDirectory" />
+        <resources>
+          <resource filtered="true">
+            <directory>/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/src/main/resources</directory>
+            <targetPath />
+            <includes>
+              <pattern value="**/application*.properties" />
+              <pattern value="**/application*.yaml" />
+              <pattern value="**/application*.yml" />
+            </includes>
+            <excludes />
+          </resource>
+          <resource filtered="false">
+            <directory>/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/src/main/resources</directory>
+            <targetPath />
+            <includes />
+            <excludes>
+              <pattern value="**/application*.properties" />
+              <pattern value="**/application*.yaml" />
+              <pattern value="**/application*.yml" />
+            </excludes>
+          </resource>
+        </resources>
+        <test-resources>
+          <resource filtered="false">
+            <directory>/home/deviprasad-shetty/Desktop/Annu new/Annu Codes/Websites/AQI/Backend/ECO-GAUGE_V12/ECO-GAUGE/src/test/resources</directory>
+            <targetPath />
+            <includes />
+            <excludes />
+          </resource>
+        </test-resources>
+      </MavenModuleResourceConfiguration>
+    </maven-module>
+  </resource-processing>
+  <web-artifact-cfg />
+  <ejb-client-artifact-cfg />
+  <jar-cfg />
+</maven-project-configuration>
