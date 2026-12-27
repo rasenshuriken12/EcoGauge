@@ -150,7 +150,8 @@
   EG.initNav = function () {
     var btn = document.querySelector('.nav-toggle');
     var nav = document.querySelector('.nav');
-    if (!btn || !nav) return;
+    if (!btn || !nav || btn.dataset.navBound) return;
+    btn.dataset.navBound = '1';
     btn.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -217,6 +218,8 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
   };
+
+  EG.ready(function () { EG.initNav(); });
 
   global.EG = EG;
 })(window);
