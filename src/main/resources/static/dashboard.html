@@ -391,7 +391,7 @@
             }
         }
     </style>
-</head>
+<link rel="stylesheet" href="assets/ecogauge.css"></head>
 <body>
 
 <div id="side-menu-backdrop" class="side-menu-backdrop"></div>
@@ -1112,16 +1112,17 @@
                 return;
             }
 
+            const escHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
             APP.feedback.forEach(feedback => {
                 const date = new Date(feedback.timestamp).toLocaleDateString('en-IN');
                 const feedbackItem = document.createElement('div');
                 feedbackItem.className = 'p-4 rounded-lg';
                 feedbackItem.style.backgroundColor = 'rgba(255,255,255,0.05)';
                 feedbackItem.innerHTML = `<div class="flex justify-between items-center mb-2">
-                                            <p class="font-semibold text-white">${feedback.name || 'Anonymous'} <span class="text-xs text-slate-400">(${feedback.email})</span></p>
-                                            <p class="text-sm text-slate-400">${feedback.region || 'N/A'} - ${feedback.location || 'N/A'} <span class="ml-2">${date}</span></p>
+                                            <p class="font-semibold text-white">${escHtml(feedback.name || 'Anonymous')} <span class="text-xs text-slate-400">(${escHtml(feedback.email||'')})</span></p>
+                                            <p class="text-sm text-slate-400">${escHtml(feedback.region || 'N/A')} - ${escHtml(feedback.location || 'N/A')} <span class="ml-2">${date}</span></p>
                                         </div>
-                                        <p class="text-slate-200">${feedback.message}</p>`;
+                                        <p class="text-slate-200">${escHtml(feedback.message||'')}</p>`;
                 feedbackList.appendChild(feedbackItem);
             });
         }
@@ -1453,5 +1454,5 @@
         init();
     });
 </script>
-</body>
+<script src="assets/ecogauge-data.js"></script><script src="assets/ecogauge.js"></script></body>
 </html>
