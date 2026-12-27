@@ -57,8 +57,6 @@ public class SecurityConfig {
                                 AntPathRequestMatcher.antMatcher("/request-reset.html"),
                                 AntPathRequestMatcher.antMatcher("/reset-password.html"),
                                 AntPathRequestMatcher.antMatcher("/static/**"),
-                                AntPathRequestMatcher.antMatcher("/assets/**"),
-                                AntPathRequestMatcher.antMatcher("/data/**"),
                                 AntPathRequestMatcher.antMatcher("/css/**"),
                                 AntPathRequestMatcher.antMatcher("/js/**"),
                                 AntPathRequestMatcher.antMatcher("/*.html") // Allow access to other root html files

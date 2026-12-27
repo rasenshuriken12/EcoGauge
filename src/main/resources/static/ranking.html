@@ -363,7 +363,7 @@
             .nav-container { flex-direction: column; gap: 12px; }
         }
     </style>
-<link rel="stylesheet" href="assets/ecogauge.css"></head>
+</head>
 <body>
 <nav class="site-nav">
     <div class="nav-container">
@@ -431,6 +431,11 @@
                 <th data-sort="lon">Longitude<i class='bx bxs-sort-alt sort-indicator'></i></th>
                 <th data-sort="primaryValue" id="value-header">AQI<i class='bx bxs-sort-alt sort-indicator'></i></th>
                 <th data-sort="category">Category<i class='bx bxs-sort-alt sort-indicator'></i></th>
+                <th data-sort="dominantPollutant" id="dominant-header">Dominant<i class='bx bxs-sort-alt sort-indicator'></i></th>
+                <th data-sort="pm25" class="aqi-only">PM2.5<i class='bx bxs-sort-alt sort-indicator'></i></th>
+                <th data-sort="pm10" class="aqi-only">PM10<i class='bx bxs-sort-alt sort-indicator'></i></th>
+                <th data-sort="no2" class="aqi-only">NO₂<i class='bx bxs-sort-alt sort-indicator'></i></th>
+                <th data-sort="o3" class="aqi-only">O₃<i class='bx bxs-sort-alt sort-indicator'></i></th>
             </tr>
             </thead>
             <tbody id="tableBody">
@@ -561,7 +566,7 @@
             elPageTitle.textContent = "Mumbai Air Quality Index Ranking";
             elPageSubtitle.textContent = "Tracking the Air We Breathe";
             elValueHeader.textContent = "AQI";
-            if(elDominantHeader)if(elDominantHeader)elDominantHeader.style.display = 'none';
+            elDominantHeader.style.display = 'table-cell';
             document.querySelectorAll('.aqi-only').forEach(el => el.style.display = 'table-cell');
             document.querySelectorAll('.noise-only').forEach(el => el.style.display = 'none');
             rows.forEach(r => {
@@ -572,7 +577,7 @@
             elPageTitle.textContent = "Mumbai Noise Pollution Ranking";
             elPageSubtitle.textContent = "Listen to the City's Pulse";
             elValueHeader.textContent = "Noise Level (dB)";
-            if(elDominantHeader)elDominantHeader.style.display = 'none';
+            elDominantHeader.style.display = 'none';
             document.querySelectorAll('.aqi-only').forEach(el => el.style.display = 'none');
             document.querySelectorAll('.noise-only').forEach(el => el.style.display = 'table-cell');
             rows.forEach(r => {
@@ -597,7 +602,9 @@
         const cardHtml = Object.entries(byLine).map(([line, agg]) => {
             const avg = agg.count > 0 ? (agg.sum / agg.count) : 0;
             const info = currentMode === 'aqi' ? getAqiInfo(avg) : getNoiseInfo(avg);
-            const dominantText = "";
+            const dominantText = currentMode === 'aqi'
+                ? `Dominant: ${Object.keys(agg.dominant).reduce((a, b) => (agg.dominant[a] > agg.dominant[b] ? a : b), 'N/A')}`
+                : "";
             const isSelected = line === selectedLine ? 'selected' : '';
             const title = line === "All" ? "Mumbai" : `${line} Line`;
             const unit = currentMode === 'aqi' ? '' : 'dB';
@@ -664,7 +671,25 @@
         elBody.innerHTML = rowsToRender.map(r => {
             const info = currentMode === 'aqi' ? getAqiInfo(r.aqiValue) : getNoiseInfo(r.noiseLevel);
             const valueDisplay = currentMode === 'aqi' ? r.aqiValue.toFixed(0) : r.noiseLevel.toFixed(1);
+
+            let pollutantData = '';
             let categoryText = currentMode === 'aqi' ? r.aqiCategory : r.noiseCategory;
+            let dominantText = currentMode === 'aqi' ? r.dominantPollutant : 'N/A';
+
+
+            if (currentMode === 'aqi') {
+                pollutantData = `<td>${dominantText}</td>
+                             <td>${r.pm25.toFixed(1)}</td>
+                             <td>${r.pm10.toFixed(1)}</td>
+                             <td>${r.no2.toFixed(1)}</td>
+                             <td>${r.o3.toFixed(1)}</td>`;
+            } else {
+                pollutantData = `<td style="display:none;">N/A</td>
+                             <td style="display:none;">N/A</td>
+                             <td style="display:none;">N/A</td>
+                             <td style="display:none;">N/A</td>
+                             <td style="display:none;">N/A</td>`;
+            }
 
             return `<tr>
             <td>${r.line}</td>
@@ -673,7 +698,8 @@
             <td>${r.lon.toFixed(4)}</td>
             <td><b style="color: var(${info.className})">${valueDisplay}</b></td>
             <td><span class="status ${info.className}">${categoryText}</span></td>
-                    </tr>`;
+            ${pollutantData}
+        </tr>`;
         }).join('');
     }
 
@@ -769,5 +795,5 @@
 
     schedule();
 </script>
-<script src="assets/ecogauge-data.js"></script><script src="assets/ecogauge.js"></script></body>
+</body>
 </html>
