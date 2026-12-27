@@ -1,285 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>EcoGauge - AQI & Noise Monitor</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Boxicons CSS -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <style>
-        /* General Body Styles */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0d1117;
-            /* Dark bluish-black background */
-            color: #c9d1d9;
-            /* Light text for readability */
-            margin: 0;
-            padding: 0;
-        }
-
-        /* Navbar styling */
-        .navbar {
-            background-color: #161b22;
-            /* Slightly lighter than body */
-            border-bottom: 1px solid #6a5acd;
-            /* SlateBlue accent */
-        }
-
-        .navbar-brand {
-            color: #e209d0;
-            /* Pink accent */
-            font-weight: bold;
-        }
-
-        .navbar-brand:hover,
-        .navbar-brand:focus,
-        .navbar-brand:active {
-            color: #fc4ded; /* Lighter pink */
-            outline: none;
-            box-shadow: none;
-        }
-
-        /* Button Styles */
-        .nav-btn {
-            border-radius: 20px;
-            font-weight: 500;
-            padding: 6px 16px;
-            transition: all 0.2s ease-in-out;
-            border: 1px solid #6a5acd;
-            /* SlateBlue border */
-            background-color: transparent;
-            color: #f194ff; /* Light pink text */
-            box-shadow: 0 0 8px 2px rgba(138, 43, 226, 0.3); /* Violet shadow */
-            text-decoration: none; /* Remove underline from all buttons */
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem; /* Space between icon and text */
-        }
-
-        .nav-btn:hover {
-            background-color: #21262d; /* Dark grey background */
-            border-color: white;
-            color: white;
-            box-shadow: 0 0 15px 5px rgba(138, 43, 226, 0.5);
-        }
-
-        /* Hero Section */
-        .hero-section {
-            background: linear-gradient(to right, #0b0edb, #e209d0);
-            color: white;
-            padding: 100px 20px;
-            text-align: center;
-        }
-
-        .hero-section h1{
-            color: white;
-            font-weight: 700;
-            margin-bottom: 15px;
-            font-size: 3.5rem;
-        }
-
-        .hero-section p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto 30px;
-        }
-
-        .cta-btn {
-            font-size: 1.1rem;
-            padding: 12px 30px;
-            background-color: rgba(0, 0, 0, 0.2);
-            color: white;
-            border: 1px solid transparent;
-            border-radius: 50px;
-            font-weight: bold;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 15px 5px rgba(138, 43, 226, 0.4);
-        }
-        .cta-btn:hover {
-            background-color: black;
-            border-color: white;
-            transform: translateY(-3px);
-            box-shadow: 0 0 25px 8px rgba(138, 43, 226, 0.6);
-        }
-
-        /* Features Section */
-        .features-section {
-            padding: 80px 0;
-        }
-        .feature-card {
-            background-color: #161b22;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 0 20px 8px rgba(138, 43, 226, 0.2);
-            transition: all 0.3s ease;
-            border: 1px solid #6a5acd;
-            height: 100%;
-        }
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 0 30px 12px rgba(138, 43, 226, 0.4);
-        }
-        .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            background: linear-gradient(to right, #6a5acd, #e209d0);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .feature-card h3 {
-            color: white;
-            margin-bottom: 15px;
-        }
-
-        /* Call to Action Section */
-        .cta-section {
-            background-color: #161b22;
-            padding: 80px 20px;
-            text-align: center;
-            border-radius: 15px;
-            margin: 40px 0;
-            box-shadow: 0 0 20px 8px rgba(138, 43, 226, 0.2);
-            border: 1px solid #6a5acd;
-        }
-        .cta-section h2 {
-            font-size: 2.5rem;
-            color: white;
-            margin-bottom: 20px;
-        }
-        .cta-section .lead {
-            color: white;
-        }
-        .gradient-text {
-            background: linear-gradient(to right, #6a5acd, #e209d0);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        /* Footer Styles */
-        footer {
-            background-color: #161b22;
-            color: #8b949e;
-            text-align: center;
-            padding: 20px 0;
-            border-top: 1px solid #6a5acd;
-        }
-        footer a {
-            color: #6a5acd;
-            text-decoration: none;
-            margin: 0 10px;
-        }
-        footer a:hover {
-            color: #836FFF;
-            text-decoration: underline;
-        }
-
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E6B4A">
+<meta name="description" content="EcoGauge turns Mumbai station readings into one clear view of air quality and noise: live AQI, decibels, maps and rankings.">
+<title>EcoGauge — Air quality &amp; noise monitoring for Mumbai</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E6B4A'/%3E%3Cpath d='M25 7c-9 0-16 4-16 11a6 6 0 0 0 6 6c7 0 10-7 10-17Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/ecogauge.css?v=2.0.0">
 </head>
-
 <body>
-<div class="main-content-wrapper">
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg">
-        <div class="container">
-            <a class="navbar-brand me-auto" href="#">EcoGauge</a>
-            <div class="d-flex align-items-center">
-                <a class="nav-btn me-2" href="signup.html" role="button">Sign Up</a>
-                <a class="nav-btn" href="sign-in.html" role="button">Login</a>
-            </div>
+<header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="/" aria-label="EcoGauge home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-8 0-14 4-14 11a7 7 0 0 0 7 7c6 0 8-7 7-18Z"/><path d="M4 21c2.5-5 6-8.5 11-10.5"/></svg></span><span class="brand-name">Eco<span>Gauge</span></span></a><button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button><nav class="nav" id="mainNav" aria-label="Main"><a class="navlink" href="/#features">Features</a><a class="navlink" href="/#how">How it works</a><a class="navlink" href="/About_Us.html">About</a><a class="navlink" href="/Contact_Us.html">Contact</a><div class="nav-actions"><a class="btn btn-ghost btn-sm" href="/sign-in.html">Sign in</a><a class="btn btn-primary btn-sm" href="/signup.html">Create account</a></div></nav></div></header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Real-time environmental intelligence &middot; Mumbai</span>
+        <h1>Cleaner air,<br><span class="gradient-text">calmer cities.</span></h1>
+        <p class="lede">EcoGauge reads Mumbai's railway-station sensors and turns them into one clear view of the air you breathe and the noise around you &mdash; live AQI, decibel levels, maps and rankings.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="/signup.html">Create free account</a>
+          <a class="btn btn-ghost btn-lg" href="/sign-in.html">Sign in</a>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <div class="hero-section">
-        <div class="container">
-            <h1>Cleaner Air, Calmer Cities</h1>
-            <p>Your real-time guide to understanding and improving the air quality and noise levels around you.</p>
-            <a href="#" class="cta-btn">Check Your City</a>
+        <div class="hero-trust">
+          <div><b>14</b><span>stations across 3 lines</span></div>
+          <div><b>6</b><span>AQI bands on a 0&ndash;500 scale</span></div>
+          <div><b>60 s</b><span>auto-refresh cycle</span></div>
         </div>
-    </div>
+      </div>
 
-    <!-- Main Content -->
-    <div class="container">
-        <!-- Features Section -->
-        <section class="features-section">
-            <div class="row">
-                <div class="col-md-4 mb-4">
-                    <div class="feature-card">
-                        <i class='bx bx-wind feature-icon'></i>
-                        <h3>Real-Time AQI</h3>
-                        <p>Get up-to-the-minute Air Quality Index data for any city in the world.</p>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="feature-card">
-                        <i class='bx bxs-volume-full feature-icon'></i>
-                        <h3>Noise Monitoring</h3>
-                        <p>Understand the noise pollution levels in your area and its potential impact.</p>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="feature-card">
-                        <i class='bx bxs-map feature-icon'></i>
-                        <h3>Interactive Maps</h3>
-                        <p>Visualize pollution data on an interactive map to see hotspots and safe zones.</p>
-                    </div>
-                </div>
+      <div class="hero-preview">
+        <div class="preview-card">
+          <div class="preview-row">
+            <div>
+              <div class="preview-label">Air quality &middot; sample</div>
+              <div class="preview-big" style="color:#8A6D14">82</div>
             </div>
-            <div class="row">
-                <div class="col-md-4 mb-4">
-                    <div class="feature-card">
-                        <i class='bx bxs-bar-chart-alt-2 feature-icon'></i>
-                        <h3>AQI & NPI Rankings</h3>
-                        <p>Compare pollution levels with rankings for India's cleanest and peaceful cities and states.</p>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="feature-card">
-                        <i class='bx bxs-bell feature-icon'></i>
-                        <h3>Custom Alerts</h3>
-                        <p>Set up personalized alerts for high pollution levels in your saved locations.</p>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <div class="feature-card">
-                        <i class='bx bxs-user feature-icon'></i>
-                        <h3>Admin Controls</h3>
-                        <p>Manage users, monitor data sources, and oversee the platform with powerful admin tools.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Call to Action Section -->
-        <section class="cta-section">
-            <h2>Ready to Take Control of Your Environment?</h2>
-            <p class="lead mb-4">Create an account to save your favorite locations and get personalized insights.</p>
-            <a href="#" class="cta-btn">Sign Up for Free</a>
-        </section>
+            <span class="chip-band" style="color:#8A6D14;background:#FAF4DD;border-color:#EADFAE">Moderate</span>
+          </div>
+          <p class="small" style="margin-top:6px">Dadar (W) &middot; Western line &middot; updated just now</p>
+          <div class="scale" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span class="scale-pointer" style="left:16.4%"></span></div>
+          <div class="scale-labels" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300</span><span>500</span></div>
+          <div class="preview-mini">
+            <div><span>PM2.5</span><b>28</b></div>
+            <div><span>PM10</span><b>54</b></div>
+            <div><span>Noise</span><b>71 dB</b></div>
+          </div>
+          <p class="tiny" style="margin-top:12px">Sample values shown for preview &mdash; sign in for live station readings.</p>
+        </div>
+        <div class="float-note"><b>1 view</b><span>AQI and noise come from the same station reading</span></div>
+      </div>
     </div>
-</div>
+  </section>
 
-<footer>
-    <div class="container">
-        <p>&copy; 2025 EcoGauge. All Rights Reserved.</p>
-        <p>
-            <a href="/Aboutus.html">About Us</a> |
-            <a href="/Contactus.html">Contact</a>
-
-        </p>
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What is inside</span>
+        <h2>Everything you need to read a city's environment</h2>
+        <p>Six tools built on the same station data &mdash; so the number on the dashboard, the dot on the map and the row in the ranking always agree.</p>
+      </div>
+      <div class="grid grid-3"><article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M2 12h13a3 3 0 1 1-3 3"/><path d="M3 16h6"/></svg></div><h3>Real-time AQI</h3><p>Live AQI plus PM2.5, PM10, NO₂ and O₃ for every monitored station, banded on the 0–500 scale.</p></article><article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg></div><h3>Noise monitoring</h3><p>Decibel readings from the same station rows, grouped into Quiet, Moderate, Loud, Very Loud and Harmful bands.</p></article><article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div><h3>Interactive maps</h3><p>AQI and noise maps on the real city layout. Tap a station, search an area, or let EcoGauge find the nearest one.</p></article><article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></div><h3>AQI &amp; NPI rankings</h3><p>A sortable leaderboard of every station — cleanest, most polluted, quietest, loudest, by line or by name.</p></article><article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></div><h3>Threshold alerts</h3><p>Stations that cross the AQI threshold raise an on-screen alert so a bad reading does not slip past you.</p></article><article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Admin controls</h3><p>Admins add, edit and remove station readings and read every piece of feedback from one console.</p></article></div>
     </div>
-</footer>
+  </section>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <section class="section" id="how" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps from sign-up to a reading</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Create your account</h3><p>Sign up with an email and password, or continue with Google. It takes under a minute.</p></div>
+        <div class="step"><h3>Pick a station</h3><p>Search by name, or let EcoGauge detect your location and jump to the nearest station. You get AQI, pollutants and noise together.</p></div>
+        <div class="step"><h3>Compare and explore</h3><p>Open the map, sort the rankings, and send feedback straight to the team that maintains the stations.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Ready to read your city?</h2>
+          <p>Join EcoGauge and see what the air around your station is doing right now.</p>
+        </div>
+        <div class="row">
+          <a class="btn btn-light btn-lg" href="/signup.html">Create free account</a>
+          <a class="btn btn-outline btn-lg" href="/sign-in.html">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><div>&copy; 2026 EcoGauge &middot; Mumbai &middot; <span class="stamp">UI v2.0 · 27 Dec 2026</span></div><nav aria-label="Footer"><a href="/">Home</a><a href="/About_Us.html">About Us</a><a href="/Contact_Us.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav></div></footer>
+<script src="/js/ecogauge.js?v=2.0.0"></script>
 </body>
-
 </html>

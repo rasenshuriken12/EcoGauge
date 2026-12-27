@@ -1,135 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sign In - EcoGauge</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #0b1020;
-            --card-bg: #111833;
-            --header-bg: #161b22;
-            --border-color: rgba(255, 255, 255, .1);
-            --muted: #97a3b6;
-            --text: #e8ecf6;
-            --accent1: #00aeff;
-            --accent2: #29B6F6;
-            --logo-color: #29B6F6;
-            --glow-color-rgba: rgba(41, 182, 246, 0.4);
-        }
-        body {
-            font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
-            background: linear-gradient(120deg, #0b1020 0%, #0e1430 60%, #151a3a 100%);
-            color: var(--text);
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-        .main-content-wrapper { flex: 1; }
-        .navbar {
-            background-color: rgba(22, 27, 34, .7);
-            backdrop-filter: blur(6px);
-            border-bottom: 1px solid var(--border-color);
-        }
-        .navbar-brand { color: var(--logo-color); font-weight: bold; }
-        .navbar-brand:hover { color: var(--accent2); }
-        .login-container {
-            background: radial-gradient(1200px 420px at -20% -20%, rgba(111, 86, 250, .08), transparent 60%),
-            radial-gradient(800px 300px at 120% 140%, rgba(79, 156, 255, .06), transparent 55%),
-            linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .02));
-            padding: 40px;
-            border-radius: 18px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
-            max-width: 500px;
-            width: 100%;
-        }
-        .login-container h1 { font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 30px; }
-        .gradient-text {
-            background: linear-gradient(to right, var(--accent2), var(--accent1));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .form-control {
-            background: rgba(255, 255, 255, .05);
-            border: 1px solid rgba(255, 255, 255, .1);
-            color: var(--text);
-            border-radius: 8px;
-            padding: 12px 15px;
-        }
-        .form-control:focus {
-            background-color: rgba(255, 255, 255, .08);
-            border-color: var(--accent1);
-            color: white;
-            box-shadow: 0 0 0 3px var(--glow-color-rgba);
-            outline: none;
-        }
-        .form-control::placeholder { color: var(--muted); }
-        .btn-login {
-            background: var(--accent1);
-            color: white;
-            font-weight: 600;
-            border: 1px solid var(--accent1);
-            border-radius: 8px;
-            padding: 12px;
-            width: 100%;
-        }
-        .btn-login:hover {
-            transform: translateY(-2px);
-            background: var(--accent2);
-            border-color: var(--accent2);
-            box-shadow: 0 0 15px 4px var(--glow-color-rgba);
-        }
-        .login-container a { color: var(--accent1); text-decoration: none; }
-        .login-container a:hover { color: var(--accent2); text-decoration: underline; }
-        footer { background-color: var(--header-bg); color: var(--muted); text-align: center; padding: 20px 0; margin-top: auto; border-top: 1px solid var(--border-color); }
-        .error-message { color: #ef4444; font-size: 0.9rem; text-align: center; margin-top: 15px; min-height: 20px; }
-            .btn-google { background:#FFFFFF; color:#333 !important; font-weight:600; border:1px solid #dcdcdc; border-radius:8px; padding:12px; width:100%; display:flex; align-items:center; justify-content:center; text-decoration:none; }
-        .btn-google:hover { background:#f5f5f5; color:#333 !important; }
-        .btn-google img { width:20px; height:20px; margin-right:12px; }
-        .divider { display:flex; align-items:center; text-align:center; color:var(--muted); margin:25px 0; }
-        .divider::before,.divider::after { content:''; flex:1; border-bottom:1px solid var(--border-color); }
-        .divider:not(:empty)::before { margin-right:.5em; } .divider:not(:empty)::after { margin-left:.5em; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E6B4A">
+<meta name="description" content="Sign in to your EcoGauge account.">
+<title>Sign in — EcoGauge</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E6B4A'/%3E%3Cpath d='M25 7c-9 0-16 4-16 11a6 6 0 0 0 6 6c7 0 10-7 10-17Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/ecogauge.css?v=2.0.0">
 </head>
 <body>
-<div class="main-content-wrapper d-flex flex-column">
-    <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid"><a class="navbar-brand" href="#">EcoGauge</a></div>
-    </nav>
-    <div class="container d-flex justify-content-center align-items-center flex-grow-1 my-5">
-        <div class="login-container">
-            <h1>Welcome Back to <span class="gradient-text">EcoGauge</span></h1>
-            <form id="login-form" method="POST" action="/api/auth/login"> <div class="mb-3">
-                <label for="email" class="form-label">Email address</label>
-                <input type="email" class="form-control" id="email" name="username" placeholder="you@example.com" required>
-            </div>
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
-                </div>
-
-                <div class="text-end mb-3">
-                    <a href="/request-reset.html" class="small">Forgot Password?</a>
-                </div>
-
-                <div id="error-message" class="error-message"></div>
-                <button type="submit" class="btn btn-login mt-3">Sign In</button>
-            </form>
-            <div class="divider">or</div>
-            <a href="/oauth2/authorization/google" class="btn btn-google">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google logo">
-                Sign in with Google
-            </a>
-            <p class="text-center mt-4">New to EcoGauge? <a href="/signup.html">Create an account</a></p>
-            <p class="text-center mt-2 small"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Service</a></p>
-        </div>
+<div class="auth-shell">
+  <aside class="auth-aside">
+    <a class="brand" href="/" style="color:#fff">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-8 0-14 4-14 11a7 7 0 0 0 7 7c6 0 8-7 7-18Z"/><path d="M4 21c2.5-5 6-8.5 11-10.5"/></svg></span>
+      <span class="brand-name" style="color:#fff">Eco<span style="color:#BDE3C8">Gauge</span></span>
+    </a>
+    <div>
+      <h2>Welcome back to cleaner air.</h2>
+      <p>Your stations, maps and rankings are exactly where you left them.</p>
+      <ul class="auth-points">
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Live AQI and noise from every monitored station</span></li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Maps, rankings and threshold alerts</span></li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span>Feedback that goes straight to the team</span></li>
+      </ul>
     </div>
+    <p class="small" style="color:rgba(255,255,255,.6)">Mumbai &middot; Western, Central &amp; Harbour lines</p>
+  </aside>
+  <div class="auth-main">
+    <div class="auth-card">
+      <a class="brand auth-mobile-brand" href="/" style="margin-bottom:22px">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-8 0-14 4-14 11a7 7 0 0 0 7 7c6 0 8-7 7-18Z"/><path d="M4 21c2.5-5 6-8.5 11-10.5"/></svg></span>
+        <span class="brand-name">Eco<span>Gauge</span></span>
+      </a>
+      <h1>Welcome back</h1>
+      <p class="lede">Sign in to see the air and noise readings for your station.</p>
+      <form id="login-form" method="POST" action="/api/auth/login" novalidate>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="username" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-group">
+            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="peek" data-peek="password" aria-label="Show password"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <div class="auth-links"><span></span><a href="/request-reset.html">Forgot password?</a></div>
+        <div id="error-message" class="form-error" role="alert"></div>
+        <button type="submit" class="btn btn-primary btn-lg w-full">Sign in</button>
+      </form>
+      <div class="divider">or</div>
+      <a class="btn-google" href="/oauth2/authorization/google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.4-.2-2H12v3.8h6a5.1 5.1 0 0 1-2.2 3.4v2.8h3.6c2.1-1.9 3.2-4.8 3.2-8Z"/><path fill="#34A853" d="M12 23c2.9 0 5.4-1 7.2-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.6 1.1a6.3 6.3 0 0 1-5.9-4.3H2.4v2.9A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M6.1 14.3a6.6 6.6 0 0 1 0-4.2V7.2H2.4a11 11 0 0 0 0 9.9l3.7-2.8Z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.4 7.2l3.7 2.9A6.3 6.3 0 0 1 12 5.4Z"/></svg>Continue with Google</a>
+      <p class="auth-alt">New to EcoGauge? <a href="/signup.html">Create an account</a></p>
+      <p class="tiny text-center">By continuing you agree to the <a href="/terms.html">Terms</a> and <a href="/privacy.html">Privacy Policy</a>.</p>
+    </div>
+  </div>
 </div>
-<footer><p>&copy; 2025 EcoGauge. All Rights Reserved.</p></footer>
-
-
+<script src="/js/ecogauge.js?v=2.0.0"></script><script src="/js/auth.js?v=2.0.0"></script>
 </body>
 </html>
