@@ -203,6 +203,16 @@
     });
   };
 
+  EG.initLogout = function () {
+    EG.$$('a[href="/logout"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var f = document.createElement('form'); f.method = 'POST'; f.action = '/logout';
+        document.body.appendChild(f); f.submit();
+      });
+    });
+  };
+
   EG.ready = function (fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();

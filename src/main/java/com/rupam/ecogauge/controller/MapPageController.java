@@ -42,12 +42,12 @@ public class MapPageController {
     @GetMapping("/maps/aqi")
     public String showAqiMap() {
         // Returns the static file: AQI_MAP.html
-        return "AQI_MAP.html";
+        return "forward:/maps/AQI_MAP.html";
     }
 
     @GetMapping("/maps/noise")
     public String showNoiseMap() {
         // Returns the static file: NOISE_MAP.html
-        return "NOISE_MAP.html";
+        return "forward:/maps/NOISE_MAP.html";
     }
 }

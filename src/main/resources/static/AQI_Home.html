@@ -7,7 +7,7 @@
 <meta name="description" content="Live AQI and noise readings for Mumbai railway stations.">
 <title>EcoGauge — Home</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E6B4A'/%3E%3Cpath d='M25 7c-9 0-16 4-16 11a6 6 0 0 0 6 6c7 0 10-7 10-17Z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="/css/ecogauge.css?v=2.0.0">
+<link rel="stylesheet" href="/css/ecogauge.css?v=2.1.0"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap-wide topbar-inner"><a class="brand" href="/home" aria-label="EcoGauge home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-8 0-14 4-14 11a7 7 0 0 0 7 7c6 0 8-7 7-18Z"/><path d="M4 21c2.5-5 6-8.5 11-10.5"/></svg></span><span class="brand-name">Eco<span>Gauge</span></span></a><button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button><nav class="nav" id="mainNav" aria-label="Main"><a class="navlink active" href="/home" aria-current="page">Air quality</a><a class="navlink" href="/home#noise">Noise</a><a class="navlink" href="/maps/AQI_MAP.html">Map</a><a class="navlink" href="/user/ranking">Rankings</a><a class="navlink" href="/feedback">Feedback</a><div class="nav-actions"><span data-user-slot></span><a class="btn btn-ghost btn-sm" href="/logout">Sign out</a></div></nav></div></header>
@@ -64,19 +64,16 @@
           <p class="tiny" style="margin-top:10px">Dominant pollutant: <b id="aqi-dominant">—</b> &middot; Line: <b id="aqi-line">—</b></p>
         </article>
 
-        <aside class="stack">
-          <article class="card">
-            <div class="card-head"><h3>Top 3 cleanest stations</h3><span class="tag">Lowest AQI</span></div>
-            <ul class="list" id="aqi-best-list"><li class="empty">Loading…</li></ul>
-          </article>
-          <article class="card">
-            <div class="card-head"><h3>Top 3 most polluted stations</h3><span class="tag">Highest AQI</span></div>
-            <ul class="list" id="aqi-worst-list"><li class="empty">Loading…</li></ul>
-          </article>
-        </aside>
+        <aside class="card"><div class="card-head"><h3>AQI Heat Map</h3><span class="tag">Hover a dot</span></div><div id="overviewMap" aria-label="AQI heat map"></div><p class="tiny">Dots show AQI only; hover for station name + AQI.</p></aside>
       </div>
 
-      <article class="card mt-3">
+      <div class="overview-grid">
+<article class="card"><h3>AQI graph</h3><canvas id="aqiGraph" height="220" aria-label="Station AQI graph"></canvas></article>
+<article class="card"><h3>Nearest locations</h3><ul class="list" id="nearestList"><li class="empty">Loading…</li></ul></article>
+<article class="card"><div class="card-head"><h3>Top 3 stations</h3><select id="top3Mode" aria-label="Top 3 mode"><option value="high">Highest pollution</option><option value="low">Lowest pollution</option></select></div><ul class="list" id="top3List"></ul></article>
+<article class="card"><h3>Saved locations</h3><ul class="list" id="savedList"><li class="empty">Tap the cute star beside a station to save it.</li></ul></article>
+</div>
+<article class="card mt-3">
         <div class="card-head"><div><span class="eyebrow">Learn</span><h2 style="margin-top:8px">Decoding the air we breathe</h2></div></div>
         <div class="tabs" role="tablist" aria-label="aqi topics" style="margin-bottom:22px"><button type="button" class="tab active" data-edu-tab="aqi-causes" aria-selected="true">Causes</button><button type="button" class="tab" data-edu-tab="aqi-effects" aria-selected="false">Effects</button><button type="button" class="tab" data-edu-tab="aqi-solutions" aria-selected="false">Solutions</button></div><div class="edu-tab active" data-edu-panel="aqi-causes">
 <h2>1. What is air pollution?</h2>
@@ -239,6 +236,6 @@
   </div>
 </main>
 <footer class="footer"><div class="wrap footer-inner"><div>&copy; 2026 EcoGauge &middot; Mumbai &middot; <span class="stamp">UI v2.0 · 27 Dec 2026</span></div><nav aria-label="Footer"><a href="/home">Home</a><a href="/About_Us.html">About Us</a><a href="/Contact_Us.html">Contact</a><a href="/feedback">Feedback</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav></div></footer>
-<script src="/js/ecogauge.js?v=2.0.0"></script><script src="/js/home.js?v=2.0.0"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/js/ecogauge.js?v=2.1.0"></script><script src="/js/home.js?v=2.1.0"></script>
 </body>
 </html>

@@ -11,12 +11,12 @@ public class RankingPageController {
     @GetMapping("/ranking")
     public String showDashboardRankingPage() {
         // Secured path for dashboard/admin view
-        return "ranking.html";
+        return "forward:/ranking.html";
     }
 
     @GetMapping("/user/ranking")
     public String showUserRankingPage() {
         // Secured path for the user view (serves file from /static/)
-        return "user_ranking.html";
+        return "forward:/user_ranking.html";
     }
 }

@@ -102,6 +102,27 @@
       });
   }
 
+
+  var savedKey='eg.savedStations';
+  function savedNames(){try{return JSON.parse(localStorage.getItem(savedKey)||'[]')}catch(e){return[]}}
+  function starBtn(name){var on=savedNames().indexOf(name)>-1;return '<button type="button" class="star-btn" data-save="'+EG.esc(name)+'" aria-label="Save '+EG.esc(name)+'" style="background:none;border:0;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3.6c.55 0 1.05.32 1.28.82l1.72 3.72c.16.35.48.6.86.68l4.02.78c1.02.2 1.4 1.42.64 2.1l-2.98 2.68c-.3.27-.44.67-.39 1.06l.55 4.02c.14 1.02-.92 1.79-1.82 1.3l-3.55-1.94a1.42 1.42 0 0 0-1.36 0l-3.55 1.94c-.9.49-1.96-.28-1.82-1.3l.55-4.02c.05-.39-.09-.79-.39-1.06L2.78 11.9c-.76-.68-.38-1.9.64-2.1l4.02-.78c.38-.08.7-.33.86-.68l1.72-3.72c.23-.5.73-.82 1.28-.82Z" fill="'+(on?'#F2C94C':'none')+'" stroke="#B7791F" stroke-width="1.6" stroke-linejoin="round"/></svg></button>'}
+  function rowWithStar(s){return '<li class="list-row"><span style="flex:1"><span class="name">'+EG.esc(s.stationName)+'</span></span><b>'+Math.round(s.aqiValue)+'</b>'+starBtn(s.stationName)+'</li>'}
+  function renderOverview(){
+    if(!stations.length)return;
+    var byAqi=stations.slice().sort(function(a,b){return a.aqiValue-b.aqiValue});
+    var mode=($('top3Mode')||{}).value||'high';
+    var top=mode==='high'?byAqi.slice(-3).reverse():byAqi.slice(0,3);
+    if($('top3List'))$('top3List').innerHTML=top.map(rowWithStar).join('');
+    var saved=stations.filter(function(s){return savedNames().indexOf(s.stationName)>-1});
+    if($('savedList'))$('savedList').innerHTML=saved.length?saved.map(rowWithStar).join(''):'<li class="empty">Tap the cute star beside a station to save it.</li>';
+    var origin=current&&current.lat!=null?{lat:current.lat,lon:current.lon}:null;
+    var nearest=stations.slice();
+    if(origin)nearest.sort(function(a,b){return EG.haversine(origin,{lat:a.lat,lon:a.lon})-EG.haversine(origin,{lat:b.lat,lon:b.lon})});
+    if($('nearestList'))$('nearestList').innerHTML=nearest.slice(0,5).map(rowWithStar).join('');
+    EG.$$('[data-save]').forEach(function(b){b.onclick=function(){var n=b.getAttribute('data-save'),a=savedNames(),i=a.indexOf(n);if(i>-1)a.splice(i,1);else a.push(n);localStorage.setItem(savedKey,JSON.stringify(a));renderOverview();}});
+    var c=$('aqiGraph'); if(c&&c.getContext){var x=c.getContext('2d');c.width=c.clientWidth*2;c.height=440;var data=byAqi.slice(-10),max=300;x.clearRect(0,0,c.width,c.height);data.forEach(function(s,i){var h=s.aqiValue/max*340,w=c.width/data.length;x.fillStyle=EG.aqiBand(s.aqiValue).solid||'#2E8B62';x.fillRect(i*w+8,380-h,w-16,h);x.fillStyle='#243229';x.font='20px sans-serif';x.fillText(Math.round(s.aqiValue),i*w+10,370-h);});}
+    if(window.L&&$('overviewMap')&&!$('overviewMap')._egMap){var map=L.map('overviewMap').setView([19.076,72.877],11);$('overviewMap')._egMap=map;L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);stations.filter(function(s){return s.lat!=null&&s.lon!=null}).forEach(function(s){var icon=L.divIcon({className:'',html:'<div class="aqi-dot" style="--c:'+(EG.aqiBand(s.aqiValue).solid||'#2E8B62')+';width:34px;height:34px">'+Math.round(s.aqiValue)+'</div>',iconSize:[34,34]});L.marker([s.lat,s.lon],{icon:icon}).addTo(map).bindTooltip(EG.esc(s.stationName)+' · AQI '+Math.round(s.aqiValue)).on('click',function(){renderStation(s);renderOverview();});});}
+  }
   function pickDefaultStation() {
     var saved = null;
     try { saved = localStorage.getItem(STORE_KEY); } catch (e) {}
@@ -119,7 +140,7 @@
       }
       $('lastUpdated').textContent = stations.length + ' stations \u00b7 updated ' + EG.time(stations[0].timestamp);
       renderStation(pickDefaultStation());
-      renderSnapshots();
+      renderSnapshots(); renderOverview();
       raiseAlerts();
     }).catch(function (err) {
       $('lastUpdated').textContent = 'Could not load station data.';
@@ -141,7 +162,7 @@
   EG.ready(function () {
     EG.initNav();
     EG.initTabs(document);
-    EG.initUser();
+    EG.initUser(); EG.initLogout();
 
     /* education tabs (separate from the page tabs) */
     EG.$$('[data-edu-tab]').forEach(function (btn) {
@@ -217,6 +238,7 @@
       $('fact-text').textContent = FACTS[factIndex];
     });
 
+    if($('top3Mode'))$('top3Mode').addEventListener('change',renderOverview);
     load();
   });
 })();
