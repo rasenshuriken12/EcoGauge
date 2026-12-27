@@ -219,7 +219,63 @@
     else fn();
   };
 
-  EG.ready(function () { EG.initNav(); });
+
+  /* ---------------- AQI / NPI mode dropdown ---------------- */
+  EG.initModeDropdown = function () {
+    if (document.querySelector('.mode-dropdown')) return;
+    var isMap = /_MAP\.html/i.test(window.location.pathname);
+    var current = window.location.hash === '#noise' || /NOISE_MAP/i.test(window.location.pathname) ? 'noise' : 'air';
+    var icons = {
+      air: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M2 12h13a3 3 0 1 1-3 3"/><path d="M3 16h6"/></svg>',
+      noise: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>'
+    };
+    var labels = { air: ['AQI', 'Air Quality'], noise: ['NPI', 'Noise Pollution'] };
+    function item(mode) {
+      return '<button type="button" class="mode-option" data-mode="' + mode + '" role="option" aria-selected="' + (mode === current) + '">' +
+        '<span class="mode-icon">' + icons[mode] + '</span><span class="mode-text"><strong>' + labels[mode][0] + '</strong><small>' + labels[mode][1] + '</small></span></button>';
+    }
+    var wrap = document.createElement('div');
+    wrap.className = 'mode-dropdown';
+    wrap.innerHTML = '<button type="button" class="mode-toggle" aria-haspopup="listbox" aria-expanded="false">' +
+      '<span class="mode-icon">' + icons[current] + '</span><span class="mode-text"><strong>' + labels[current][0] + '</strong><small>' + labels[current][1] + '</small></span>' +
+      '<span class="mode-chevron" aria-hidden="true">▾</span></button>' +
+      '<div class="mode-menu" role="listbox" hidden>' + item('air') + item('noise') + '</div>';
+    var tabs = document.querySelector('.tabs [data-tab="air"]');
+    var host = tabs ? tabs.closest('.tabs') : document.querySelector('.page-head');
+    if (!host) return;
+    if (tabs) host.replaceWith(wrap); else host.appendChild(wrap);
+    document.querySelectorAll('[data-tab-panel]').forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-tab-panel') === current); });
+    var btn = wrap.querySelector('.mode-toggle'), menu = wrap.querySelector('.mode-menu');
+    function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); wrap.classList.remove('open'); }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = menu.hidden;
+      menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); wrap.classList.toggle('open', open);
+    });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    wrap.querySelectorAll('.mode-option').forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        var mode = opt.getAttribute('data-mode'); close();
+        var panels = document.querySelectorAll('[data-tab-panel]');
+        if (panels.length) {
+          panels.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-tab-panel') === mode); });
+          current = mode;
+          btn.querySelector('.mode-icon').innerHTML = icons[mode];
+          btn.querySelector('strong').textContent = labels[mode][0];
+          btn.querySelector('small').textContent = labels[mode][1];
+          wrap.querySelectorAll('.mode-option').forEach(function (o) { o.setAttribute('aria-selected', String(o === opt)); });
+          try { history.replaceState(null, '', mode === 'noise' ? '#noise' : '#air'); } catch (e) {}
+        } else if (isMap) {
+          window.location.href = mode === 'noise' ? '/maps/NOISE_MAP.html' : '/maps/AQI_MAP.html';
+        } else {
+          window.location.href = mode === 'noise' ? '/home#noise' : '/home#air';
+        }
+      });
+    });
+  };
+
+  EG.ready(function () { EG.initNav(); EG.initModeDropdown(); });
 
   global.EG = EG;
 })(window);

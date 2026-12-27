@@ -552,3 +552,17 @@ th[aria-sort="ascending"] .arrow,th[aria-sort="descending"] .arrow{opacity:1;col
 #overviewMap{height:340px;border-radius:14px;z-index:0}
 .aqi-dot{background:var(--c,#2E8B62);color:#fff;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 @media(max-width:900px){.overview-grid{grid-template-columns:1fr}}
+
+/* AQI / NPI mode dropdown */
+.mode-dropdown{position:relative;display:inline-block}
+.mode-toggle{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer;color:var(--ink);box-shadow:var(--shadow);text-align:left}
+.mode-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand-soft);color:var(--brand-deep);flex-shrink:0}
+.mode-text{display:flex;flex-direction:column;line-height:1.15}
+.mode-text strong{font-size:.95rem}
+.mode-text small{font-size:.72rem;color:var(--ink-2);font-weight:500}
+.mode-chevron{margin-left:2px;color:var(--ink-2);transition:transform .2s}
+.mode-dropdown.open .mode-chevron{transform:rotate(180deg)}
+.mode-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:var(--shadow);z-index:65}
+.mode-option{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border:0;border-radius:12px;background:transparent;cursor:pointer;color:var(--ink);text-align:left}
+.mode-option:hover,.mode-option[aria-selected="true"]{background:var(--brand-soft)}
+@media (max-width:820px){.mode-menu{right:auto;left:0}}
