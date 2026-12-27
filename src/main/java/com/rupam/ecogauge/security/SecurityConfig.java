@@ -59,7 +59,9 @@ public class SecurityConfig {
                                 AntPathRequestMatcher.antMatcher("/static/**"),
                                 AntPathRequestMatcher.antMatcher("/css/**"),
                                 AntPathRequestMatcher.antMatcher("/js/**"),
-                                AntPathRequestMatcher.antMatcher("/*.html") // Allow access to other root html files
+                                AntPathRequestMatcher.antMatcher("/About_Us.html"),
+                                AntPathRequestMatcher.antMatcher("/Contact_Us.html"),
+                                AntPathRequestMatcher.antMatcher("/google-auth.html")
                         ).permitAll()
 
                         // --- USER/AUTHENTICATED ACCESS (UPDATED) ---
@@ -110,8 +112,15 @@ public class SecurityConfig {
                 )
                 // --- LOGOUT CONFIGURATION (Unchanged) ---
                 .logout(logout -> logout
-                        .logoutSuccessUrl("/sign-in.html?logout") // Redirect after logout
+                        .logoutRequestMatcher(AntPathRequestMatcher.antMatcher(HttpMethod.POST, "/logout"))
+                        .logoutSuccessUrl("/sign-in.html?logout")
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID")
                         .permitAll()
+                )
+                .sessionManagement(session -> session
+                        .sessionFixation().migrateSession()
+                        .maximumSessions(2)
                 );
 
         return http.build();

@@ -8,22 +8,22 @@ public class DashboardController {
 
     @GetMapping("/") // Maps the root path to the new PUBLIC landing page
     public String showLandingPage() {
-        return "landing_page.html";
+        return "forward:/landing_page.html";
     }
 
     @GetMapping("/home") // NEW path for the authenticated user's home page
     public String showAqiHome() {
-        return "AQI_Home.html";
+        return "forward:/AQI_Home.html";
     }
 
     @GetMapping("/dashboard")
     public String showDashboard() {
         // This is the secured ADMIN landing page.
-        return "dashboard.html";
+        return "forward:/dashboard.html";
     }
 
     @GetMapping("/feedback")
     public String showFeedbackForm() {
-        return "feedback.html";
+        return "forward:/feedback.html";
     }
 }

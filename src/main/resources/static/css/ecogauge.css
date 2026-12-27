@@ -543,3 +543,12 @@ th[aria-sort="ascending"] .arrow,th[aria-sort="descending"] .arrow{opacity:1;col
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
 }
+
+/* fix batch: inactive panels hidden (dashboard repeat), Overview layout */
+[data-tab-panel]{display:none}[data-tab-panel].active{display:block}
+[data-edu-panel]{display:none}[data-edu-panel].active{display:block}
+.overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.overview-grid .card{min-width:0}
+#overviewMap{height:340px;border-radius:14px;z-index:0}
+.aqi-dot{background:var(--c,#2E8B62);color:#fff;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+@media(max-width:900px){.overview-grid{grid-template-columns:1fr}}
