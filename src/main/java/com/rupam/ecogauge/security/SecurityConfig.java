@@ -45,9 +45,12 @@ public class SecurityConfig {
                         .requestMatchers(
                                 AntPathRequestMatcher.antMatcher("/"), // Now public
                                 AntPathRequestMatcher.antMatcher("/landing_page.html"), // Now public
+                                AntPathRequestMatcher.antMatcher("/sign-in.html"),
                                 AntPathRequestMatcher.antMatcher("/login.html"),
                                 AntPathRequestMatcher.antMatcher("/signup.html"),
-                                AntPathRequestMatcher.antMatcher("/google-auth.html"),
+                                AntPathRequestMatcher.antMatcher("/privacy.html"),
+                                AntPathRequestMatcher.antMatcher("/terms.html"),
+                                AntPathRequestMatcher.antMatcher("/google4cb5be0e3db83f61.html"),
                                 AntPathRequestMatcher.antMatcher("/error"),
                                 AntPathRequestMatcher.antMatcher("/h2-console/**"),
                                 AntPathRequestMatcher.antMatcher("/api/auth/**"), // Covers login, register, and password reset APIs
@@ -93,13 +96,13 @@ public class SecurityConfig {
                 )
                 // --- LOGIN CONFIGURATION (Unchanged) ---
                 .formLogin(form -> form // Local Form Login config
-                        .loginPage("/login.html")
+                        .loginPage("/sign-in.html")
                         .loginProcessingUrl("/api/auth/login")
                         .successHandler(authenticationSuccessHandler) // Use custom handler for role-based redirect
                         .permitAll()
                 )
                 .oauth2Login(oauth2 -> oauth2 // OAuth2 Config (Google)
-                        .loginPage("/google-auth.html")
+                        .loginPage("/sign-in.html")
                         .userInfoEndpoint(userInfo -> userInfo
                                 .userService(oauthUserService)
                         )
@@ -107,7 +110,7 @@ public class SecurityConfig {
                 )
                 // --- LOGOUT CONFIGURATION (Unchanged) ---
                 .logout(logout -> logout
-                        .logoutSuccessUrl("/login.html?logout") // Redirect after logout
+                        .logoutSuccessUrl("/sign-in.html?logout") // Redirect after logout
                         .permitAll()
                 );
 

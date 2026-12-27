@@ -109,34 +109,36 @@
             <form id="register-form" novalidate>
                 <div class="mb-3">
                     <label for="username" class="form-label">Name</label>
-                    <input type="text" class="form-control" id="username" placeholder="Yash Singh" required>
+                    <input type="text" class="form-control" id="username" placeholder="Your full name" required>
                 </div>
                 <div class="mb-3">
                     <label for="email" class="form-label">Email address</label>
-                    <input type="email" class="form-control" id="email" placeholder="yashsingh123@gmail.com" required>
+                    <input type="email" class="form-control" id="email" placeholder="you@example.com" required>
                 </div>
                 <div class="mb-3">
                     <label for="password" class="form-label">Password</label>
                     <div class="input-group">
-                        <input type="password" class="form-control" id="password" placeholder="*********" required>
+                        <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
                         <i class='bx bx-hide password-toggle-icon' id="password-toggle"></i>
                     </div>
                 </div>
                 <div class="mb-3">
                     <label for="confirm-password" class="form-label">Confirm Password</label>
-                    <input type="password" class="form-control" id="confirm-password" placeholder="*********" required>
+                    <input type="password" class="form-control" id="confirm-password" placeholder="Enter your password" required>
                 </div>
                 <div id="error-message" class="error-message"></div>
                 <button type="submit" class="btn btn-register mt-3">Sign Up</button>
             </form>
-            <p class="text-center mt-4">Already have an account? <a href="/login.html">Login here</a></p>
+            <p class="text-center mt-4">Already have an account? <a href="/sign-in.html">Login here</a></p>
+            <p class="text-center mt-2 small">By signing up you agree to our <a href="/terms.html">Terms of Service</a> and <a href="/privacy.html">Privacy Policy</a>.</p>
             <div class="text-center mt-4">
-                <a href="/google-auth.html">Or Sign Up with Google</a>
+                <a href="/sign-in.html">Already have an account? Sign in</a>
             </div>
         </div>
     </div>
 </div>
-<footer><p>&copy; 2025 EcoGauge. All Rights Reserved.</p></footer>
+<footer><p>&copy; 2025 EcoGauge. All Rights Reserved.</p>
+            <p class="text-center mt-2 small">By signing up you agree to our <a href="/terms.html">Terms of Service</a> and <a href="/privacy.html">Privacy Policy</a>.</p></footer>
 
 <script>
     const registerForm = document.getElementById('register-form');
@@ -183,7 +185,7 @@
             if (response.ok) {
                 submitButton.textContent = 'Success! Redirecting...';
                 // Redirect to login page after successful registration
-                setTimeout(() => { window.location.href = '/login.html'; }, 1000);
+                setTimeout(() => { window.location.href = '/sign-in.html'; }, 1000);
             } else {
                 displayError(result.error || 'An unknown error occurred during registration.');
             }
