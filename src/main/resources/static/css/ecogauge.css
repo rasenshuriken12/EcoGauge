@@ -95,7 +95,7 @@ button{cursor:pointer}
   background:rgba(247,246,241,.82);backdrop-filter:saturate(150%) blur(14px);
   border-bottom:1px solid rgba(207,215,205,.7);
 }
-.topbar-inner{display:flex;align-items:center;gap:18px;min-height:68px}
+.topbar-inner{display:flex;align-items:center;gap:18px;min-height:68px;position:relative}
 .brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;flex-shrink:0}
 .brand:hover{text-decoration:none}
 .brand-mark{
@@ -116,7 +116,7 @@ button{cursor:pointer}
 .nav-actions{display:flex;align-items:center;gap:8px;margin-left:12px}
 .nav-toggle{
   display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
-  background:var(--surface);align-items:center;justify-content:center
+  background:var(--surface);align-items:center;justify-content:center;flex-direction:column;cursor:pointer
 }
 .nav-toggle span{display:block;width:19px;height:2px;border-radius:2px;background:var(--brand-deep);margin:2.4px 0;transition:transform .2s,opacity .2s}
 .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6.8px) rotate(45deg)}
@@ -513,7 +513,7 @@ th[aria-sort="ascending"] .arrow,th[aria-sort="descending"] .arrow{opacity:1;col
   .nav{
     position:absolute;top:calc(100% + 10px);right:20px;left:20px;flex-direction:column;align-items:stretch;
     background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;gap:2px;
-    box-shadow:var(--shadow);display:none
+    box-shadow:var(--shadow);display:none;z-index:60
   }
   .nav.open{display:flex}
   .nav-toggle{display:inline-flex}
